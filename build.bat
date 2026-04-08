@@ -19,18 +19,18 @@ IF ERRORLEVEL 1 (
     exit /b 1
 )
 
-REM Instala dependências (caso ainda não estejam instaladas)
+REM Instala dependências incluindo PyInstaller
 echo [1/3] Instalando dependencias...
-pip install -r requirements.txt --quiet
+pip install customtkinter plyer pyinstaller --quiet
 IF ERRORLEVEL 1 (
     echo [ERRO] Falha ao instalar dependencias.
     pause
     exit /b 1
 )
 
-REM Gera o executável com PyInstaller
+REM Gera o executável usando python -m pyinstaller (mais confiável no Windows)
 echo [2/3] Gerando executavel com PyInstaller...
-pyinstaller ^
+python -m PyInstaller ^
     --onedir ^
     --windowed ^
     --name "ITTaskManager" ^

@@ -25,7 +25,7 @@ echo.
 echo  Instalando dependencias...
 echo.
 
-pip install customtkinter plyer --quiet
+pip install customtkinter plyer pyinstaller --quiet
 
 if %errorlevel% neq 0 (
     echo  [ERRO] Falha ao instalar dependencias.
